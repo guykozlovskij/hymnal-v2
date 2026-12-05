@@ -5,6 +5,7 @@ import { chords } from "../stores/chords.js"
 
 const chordsOn = ref(chords.value.isEnabled)
 const widgetOn = ref(localStorage.getItem('hymnalWidgetEnabled') === 'true')
+const repeatChorusOn = ref(localStorage.getItem('repeatChorus') === 'true')
 
 watch(chordsOn, (newVal) => {
   chords.value.setIsEnabled(newVal)
@@ -12,6 +13,10 @@ watch(chordsOn, (newVal) => {
 
 watch(widgetOn, (newVal) => {
   localStorage.setItem('hymnalWidgetEnabled', JSON.stringify(newVal))
+})
+
+watch(repeatChorusOn, (newVal) => {
+  localStorage.setItem('repeatChorus', JSON.stringify(newVal))
 })
 
 </script>
@@ -32,6 +37,14 @@ watch(widgetOn, (newVal) => {
       <p>Melodijos grotuvas</p>
       <label class="switch">
         <input type="checkbox" v-model="widgetOn">
+        <span class="slider round"></span>
+      </label>
+    </div>
+    <hr class="solid">
+    <div class="setting">
+      <p>Kartoti priedainį</p>
+      <label class="switch">
+        <input type="checkbox" v-model="repeatChorusOn">
         <span class="slider round"></span>
       </label>
     </div>

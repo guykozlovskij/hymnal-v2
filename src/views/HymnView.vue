@@ -18,6 +18,7 @@ export default {
       hymns: json,
       chordsOn: JSON.parse(localStorage.getItem('chordsEnabled')),
       widgetEnabled: localStorage.getItem('hymnalWidgetEnabled') === 'true',
+      repeatChorus: localStorage.getItem('repeatChorus') === 'true',
       musicStatus: 'loading',
       widgetLoadToken: 0
     }
@@ -275,6 +276,12 @@ export default {
               {{ line }}
               <br />
             </span>
+            <div v-if="repeatChorus && hymnData.chorus" class="hymn-chorus repeating-chorus">
+              <span v-for="(line, index) in hymnData.chorus" :key="index">
+                {{ line }}
+                <br />
+              </span>
+            </div>
           </li>
         </ol>
         <div v-if="hymnData.chorus2" class="hymn-chorus">
