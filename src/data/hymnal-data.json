@@ -181,6 +181,9 @@
       "Ir Tave juose pažinsim,",
       "Šlovint nepaliausime."
     ],
+    "chorusRepeat": {
+      "afterLastVerse": false
+    },
     "chords": {
       "capo": "Capo 3",
       "verse": [
@@ -6145,6 +6148,9 @@
         "                            Em                 F                        C",
         "            Em           F-Dm7     G              C"
       ]
+    },
+    "chorusRepeat": {
+      "afterLastVerse": false
     }
   },
   {

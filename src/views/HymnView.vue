@@ -276,7 +276,14 @@ export default {
               {{ line }}
               <br />
             </span>
-            <div v-if="repeatChorus && hymnData.chorus" class="hymn-chorus repeating-chorus">
+            <div
+              v-if="
+                repeatChorus &&
+                hymnData.chorus &&
+                (index < hymnData.verses.length - 2 || hymnData.chorusRepeat?.afterLastVerse !== false)
+              "
+              class="hymn-chorus repeating-chorus"
+            >
               <span v-for="(line, index) in hymnData.chorus" :key="index">
                 {{ line }}
                 <br />
