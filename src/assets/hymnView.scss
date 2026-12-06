@@ -186,4 +186,8 @@
   transform: scale(0.97);
 }
 
-
+@media (max-width: 768px) {
+  .bottom {
+    min-height: 64px;
+  }
+}
