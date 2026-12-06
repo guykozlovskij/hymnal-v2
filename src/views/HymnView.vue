@@ -106,6 +106,7 @@ export default {
 
             if (token !== this.widgetLoadToken) return
 
+            iframe.style.visibility = 'visible'
             this.musicStatus = navigator.onLine ? 'ready' : 'offline'
           },
           { once: true }
@@ -222,6 +223,19 @@ export default {
       </section>
 
       <div v-if="widgetEnabled" class="hymnal-widget-wrapper">
+        <div v-if="musicStatus !== 'ready'" class="hymnal-widget-status" role="status">
+          <span
+            v-if="musicStatus === 'loading'"
+            class="hymnal-widget-loading-spinner"
+            aria-hidden="true"
+          ></span>
+          <span v-if="musicStatus === 'loading'">Grotuvas kraunamas</span>
+          <span v-else-if="musicStatus === 'unavailable'">Muzika nerasta</span>
+          <span v-else-if="musicStatus === 'offline'">
+            Grotuvas neprieinamas – nėra interneto
+          </span>
+          <span v-else-if="musicStatus === 'error'">Grotuvo nepavyko įkelti</span>
+        </div>
         <div
           :key="hymnData.number + '-' + widgetTheme"
           id="hymnalnet-widget"
