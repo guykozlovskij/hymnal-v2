@@ -1,3 +1,4 @@
+
 .hymn-top button:first-of-type {
   left: -50px;
 }
@@ -16,17 +17,20 @@
 
 .hymn-view {
   padding-top: $distance-from-top;
+  padding-left: 10px;
+  padding-right: 10px;
   line-height: 1.42857143;
+
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-left: 10px;
-  padding-right: 10px;
+
   .hymn-top {
     display: flex;
     flex-direction: row;
     justify-content: center;
     position: relative;
+
     button {
       position: absolute;
       top: -30px;
@@ -34,54 +38,64 @@
       color: rgb(189, 189, 189);
       background-color: transparent;
       border: none;
-      // Increase tappable area without moving visual button
-      padding: 40px; // expands the hit area
-      margin: -40px; // counteracts padding so visual size stays
+
+      // Increase tappable area without moving visual button.
+      padding: 40px;
+      margin: -40px;
       touch-action: manipulation;
     }
+
     .hymn-intro {
       text-align: center;
       padding-bottom: 15px;
       width: 250px;
+
       h3,
       h4 {
         font-size: 18px;
-        margin-bottom: 0px;
-        margin-top: 0px;
+        margin-bottom: 0;
+        margin-top: 0;
       }
     }
   }
+
   .hymn-mp3::-webkit-media-controls-panel {
     background-color: $accent-darker;
   }
+
   .verses {
     max-width: 450px;
     font-size: 16px;
     position: relative;
     left: 20px;
+
     .hymn-verse {
       margin-bottom: 15px;
     }
+
     .verse-one {
-      margin-bottom: 0px;
+      margin-bottom: 0;
     }
+
     .hymn-chorus {
       position: relative;
       left: 10px;
       margin-bottom: 15px;
       font-style: italic;
     }
+
     .remaining-verses {
-      margin-top: 0px;
+      margin-top: 0;
     }
+
     ol {
       padding-left: 0;
-      padding-top: 0px;
+      padding-top: 0;
     }
   }
 }
 
-.repeating-chorus{
+.repeating-chorus {
   padding-top: 15px;
 }
 
@@ -112,13 +126,16 @@
   text-transform: uppercase;
 }
 
+// Bottom navigation bar.
 .bottom {
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
+
   min-height: 80px;
   overflow: visible;
+
   background-color: $theme-color;
   box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.4);
   z-index: 1000;
@@ -134,7 +151,7 @@
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-.button-parent{
+.button-parent {
   transform: translateY(-10px);
 }
 
@@ -148,7 +165,6 @@
 
 .bottom .button-parent button,
 .bottom .button-parent a {
-  margin-top: -30px;
   font-size: 50px;
   background: transparent;
   border: none;
@@ -156,22 +172,22 @@
   margin: 0;
   cursor: pointer;
 
-  /* important mobile fixes */
+  // Mobile interaction improvements.
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   -webkit-user-select: none;
   user-select: none;
 
   transition:
-    color 0.15s ease,
-    transform 0.1s ease;
+          color 0.15s ease,
+          transform 0.1s ease;
 }
 
 .bottom .button-parent .arrow {
   font-size: 60px;
 }
 
-/* Desktop hover only */
+// Desktop hover only.
 @media (hover: hover) and (pointer: fine) {
   .bottom .button-parent button:hover,
   .bottom .button-parent a:hover {
@@ -179,15 +195,29 @@
   }
 }
 
-/* Mobile + touch feedback */
+// Mobile and touch feedback.
 .bottom .button-parent button:active,
 .bottom .button-parent a:active {
   color: $text-blue;
   transform: scale(0.97);
 }
 
+// Smaller navigation bar on mobile.
 @media (max-width: 768px) {
   .bottom {
     min-height: 64px;
+  }
+}
+
+// iOS only: slightly reduce the additional safe-area spacing.
+// This does not affect desktop browsers or Android.
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 768px) {
+    .bottom {
+      padding-bottom: max(
+              0px,
+              calc(env(safe-area-inset-bottom, 0px) - 10px)
+      );
+    }
   }
 }
