@@ -35,7 +35,7 @@
       position: absolute;
       top: -30px;
       font-size: 80px;
-      color: rgb(189, 189, 189);
+      color: var(--app-muted-navigation);
       background-color: transparent;
       border: none;
 
@@ -60,7 +60,7 @@
   }
 
   .hymn-mp3::-webkit-media-controls-panel {
-    background-color: $accent-darker;
+    background-color: var(--app-surface-alt-strong);
   }
 
   .verses {
@@ -102,7 +102,8 @@
 .hymn-back-button {
   margin-top: 15px;
   font-size: 16px;
-  background-color: $accent-darker;
+  background-color: var(--app-surface-alt-strong);
+  color: var(--app-text);
   border: 1px solid transparent;
   border-radius: 0.25rem;
   padding: 6px 12px;
@@ -112,14 +113,14 @@
 
 .chords {
   white-space: pre;
-  color: blue;
+  color: var(--app-chord);
   font-style: normal;
 }
 
 .chords-capo {
   text-align: left;
   font-size: 14px;
-  color: gray;
+  color: var(--app-capo);
 }
 
 .uppercase {
@@ -136,7 +137,7 @@
   min-height: 80px;
   overflow: visible;
 
-  background-color: $theme-color;
+  background-color: var(--app-blue);
   box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.4);
   z-index: 1000;
 
@@ -191,14 +192,14 @@
 @media (hover: hover) and (pointer: fine) {
   .bottom .button-parent button:hover,
   .bottom .button-parent a:hover {
-    color: $text-blue;
+    color: var(--app-link-hover);
   }
 }
 
 // Mobile and touch feedback.
 .bottom .button-parent button:active,
 .bottom .button-parent a:active {
-  color: $text-blue;
+  color: var(--app-link-hover);
   transform: scale(0.97);
 }
 

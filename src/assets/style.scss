@@ -15,6 +15,55 @@ $accent-light: #d0e0fd;
 $accent-darker: #acc9ff;
 $distance-from-top: 80px;
 
+// Theme colours: keep light values aligned with the original interface.
+:root {
+  color-scheme: light;
+  --app-background: #fff;
+  --app-text: #000;
+  --app-muted-navigation: rgb(189, 189, 189);
+  --app-muted-icon: rgb(158, 158, 158);
+  --app-muted-clear: #888;
+  --app-surface: #fff;
+  --app-surface-alt: #d0e0fd;
+  --app-surface-alt-strong: #acc9ff;
+  --app-blue: #448aff;
+  --app-link: rgb(0, 19, 103);
+  --app-link-hover: rgb(65, 95, 158);
+  --app-border: #bbb;
+  --app-input-text: #555;
+  --app-toggle-off: #ccc;
+  --app-toggle-on: #2196f3;
+  --app-chord: blue;
+  --app-capo: gray;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --app-background: #000;
+  --app-text: #e0e0e0;
+  --app-muted-navigation: #a1a1aa;
+  --app-muted-icon: #a1a1aa;
+  --app-muted-clear: #a1a1aa;
+  --app-surface: #101827;
+  --app-surface-alt: #101827;
+  --app-surface-alt-strong: #17243a;
+  --app-blue: #101827;
+  --app-link: #8ab4f8;
+  --app-link-hover: #6d9fea;
+  --app-border: #303846;
+  --app-input-text: #e0e0e0;
+  --app-toggle-off: #303846;
+  --app-toggle-on: #6d9fea;
+  --app-chord: #8ab4f8;
+  --app-capo: #a1a1aa;
+}
+
+html,
+body {
+  background-color: var(--app-background);
+  color: var(--app-text);
+}
+
 // Removes link, toggle and button highlighting on mobile
 button,
 input,
@@ -47,7 +96,7 @@ h1 {
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  background-color: $theme-color;
+  background-color: var(--app-blue);
   box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
   z-index: 1;
   button,

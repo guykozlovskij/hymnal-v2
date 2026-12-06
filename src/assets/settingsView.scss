@@ -24,11 +24,22 @@
   width: 250px;
   p {
     font-size: 20px;
+    color: var(--app-text);
+  }
+
+  select {
+    max-width: 150px;
+    padding: 6px 8px;
+    color: var(--app-input-text);
+    background-color: var(--app-surface);
+    border: 1px solid var(--app-border);
+    border-radius: 4px;
+    font: inherit;
   }
 }
 
 hr.solid {
-  border-top: 1px solid #bbb;
+  border-top: 1px solid var(--app-border);
   width: 300px;
 }
 
@@ -57,7 +68,7 @@ hr.solid {
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: #ccc;
+  background-color: var(--app-toggle-off);
   -webkit-transition: 0.4s;
   transition: 0.4s;
 }
@@ -75,11 +86,11 @@ hr.solid {
 }
 
 input:checked + .slider {
-  background-color: #2196f3;
+  background-color: var(--app-toggle-on);
 }
 
 input:focus + .slider {
-  box-shadow: 0 0 1px #2196f3;
+  box-shadow: 0 0 1px var(--app-toggle-on);
 }
 
 input:checked + .slider:before {

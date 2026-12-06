@@ -1,21 +1,20 @@
-<script setup>
-import json from '../data/hymnal-data.json'
-</script>
-
 <script>
+import hymnalData from '../data/hymnal-data.json'
+import { resolvedTheme } from '../theme'
+
 export default {
   data() {
     const hymnNumber = Number(this.$route.params.id)
-    const hymnIndex = json.findIndex((h) => h.number === hymnNumber)
+    const hymnIndex = hymnalData.findIndex((h) => h.number === hymnNumber)
 
     if (hymnIndex === -1) {
-      return { hymnData: null, hymnIndex, hymns: json, chordsOn: false }
+      return { hymnData: null, hymnIndex, hymns: hymnalData, chordsOn: false }
     }
 
     return {
-      hymnData: json[hymnIndex],
+      hymnData: hymnalData[hymnIndex],
       hymnIndex: hymnIndex,
-      hymns: json,
+      hymns: hymnalData,
       chordsOn: JSON.parse(localStorage.getItem('chordsEnabled')),
       widgetEnabled: localStorage.getItem('hymnalWidgetEnabled') === 'true',
       repeatChorus: localStorage.getItem('repeatChorus') === 'true',
@@ -144,6 +143,12 @@ export default {
     }
   },
 
+  computed: {
+    widgetTheme() {
+      return resolvedTheme.value
+    }
+  },
+
   created() {
     this.scrollToTop()
   },
@@ -166,6 +171,11 @@ export default {
   },
 
   watch: {
+    widgetTheme() {
+      this.$nextTick(() => {
+        this.loadHymnalWidget()
+      })
+    },
     '$route.params.id'(newId) {
       const hymnNumber = Number(newId)
       const index = this.hymns.findIndex((h) => h.number === hymnNumber)
@@ -213,13 +223,13 @@ export default {
 
       <div v-if="widgetEnabled" class="hymnal-widget-wrapper">
         <div
-          :key="hymnData.number"
+          :key="hymnData.number + '-' + widgetTheme"
           id="hymnalnet-widget"
           type="h"
           :num="hymnData.number"
           width="360"
           height="74"
-          theme="light"
+          :theme="widgetTheme"
           autoplay="false"
           loop="true"
           title="false"
@@ -280,7 +290,8 @@ export default {
               v-if="
                 repeatChorus &&
                 hymnData.chorus &&
-                (index < hymnData.verses.length - 2 || hymnData.chorusRepeat?.afterLastVerse !== false)
+                (index < hymnData.verses.length - 2 ||
+                  hymnData.chorusRepeat?.afterLastVerse !== false)
               "
               class="hymn-chorus repeating-chorus"
             >

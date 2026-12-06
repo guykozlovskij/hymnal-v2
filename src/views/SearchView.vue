@@ -13,7 +13,6 @@ export default {
     return {
       searchValue: '',
       hymnalData: hymnalJSON,
-      colors: ['#d0e0fd', '#acc9ff']
     }
   },
   computed: {
@@ -95,7 +94,7 @@ export default {
             {{ hymn.category }}
           </div>
           <div class="search-wrapper" @click="$router.push(`/hymns/${hymn.number}`)" role="link">
-            <div class="search-result-line" :style="{ backgroundColor: colors[index % 2] }">
+            <div class="search-result-line" :class="{ 'search-result-line-alt': index % 2 === 1 }">
               <a> {{ hymn.number }}. {{ hymn.verses[0][0].replace(/\.$|\,$|\:$|\!$|\—$/, '') }} </a>
             </div>
           </div>
